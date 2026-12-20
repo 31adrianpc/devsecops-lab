@@ -1,6 +1,6 @@
 # devsecops-lab
 
-API de tareas usada como laboratorio de un pipeline DevSecOps.
+API REST de tareas usada como laboratorio de un pipeline DevSecOps.
 
 ## Requisitos
 
