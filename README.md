@@ -1,6 +1,6 @@
 # devsecops-lab
 
-API mínima de tareas con Spring Boot. Los datos se guardan en memoria: se pierden al reiniciar la app.
+API de tareas usada como laboratorio de un pipeline DevSecOps.
 
 ## Requisitos
 
