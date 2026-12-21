@@ -37,3 +37,22 @@ APP_VERSION=1.0.0 ./mvnw spring-boot:run
 ```bash
 curl -i -X POST localhost:8080/tasks -H 'Content-Type: application/json' -d '{"title": "Aprender DevSecOps"}'
 ```
+
+## Endpoints
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| GET | /tasks | Lista todas las tareas |
+| POST | /tasks | Crea una tarea |
+| GET | /tasks/{id} | Obtiene una tarea por id |
+| DELETE | /tasks/{id} | Elimina una tarea |
+| GET | /actuator/health | Estado de la aplicación |
+
+### Códigos de respuesta
+
+| Código | Cuándo |
+|---|---|
+| 200 | Consulta exitosa |
+| 201 | Tarea creada |
+| 400 | El título está vacío |
+| 404 | La tarea no existe |
