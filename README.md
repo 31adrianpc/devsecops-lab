@@ -56,3 +56,10 @@ curl -i -X POST localhost:8080/tasks -H 'Content-Type: application/json' -d '{"t
 | 201 | Tarea creada |
 | 400 | El título está vacío |
 | 404 | La tarea no existe |
+
+## Desarrollo local
+
+Instala los hooks una vez después de clonar:
+
+    pipx install pre-commit
+    pre-commit install
