@@ -57,9 +57,38 @@ curl -i -X POST localhost:8080/tasks -H 'Content-Type: application/json' -d '{"t
 | 400 | El título está vacío |
 | 404 | La tarea no existe |
 
+
 ## Desarrollo local
 
 Instala los hooks una vez después de clonar:
 
     pipx install pre-commit
     pre-commit install
+
+## Correr como servicio (Linux con systemd)
+`deploy/` contiene el archivo `.service` que permite ejecutar la API como servicio, y `app.env.example`, una plantilla de su configuración.
+
+Preparar el usuario, el JAR y la configuración:
+
+```bash
+./mvnw clean package
+sudo useradd --system --no-create-home --shell /usr/sbin/nologin devsecops
+sudo install -d -m 755 /opt/devsecops-lab
+sudo install -m 644 target/devsecops-lab-0.0.1-SNAPSHOT.jar /opt/devsecops-lab/app.jar
+sudo install -d -m 700 /etc/devsecops-lab
+sudo install -m 600 deploy/app.env.example /etc/devsecops-lab/app.env
+```
+
+Instalar y levantar el servicio:
+
+```bash
+sudo install -m 644 deploy/devsecops-lab.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl start devsecops-lab
+```
+
+Ver los logs:
+
+```bash
+journalctl -u devsecops-lab
+```

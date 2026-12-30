@@ -1,0 +1,22 @@
+[Unit]
+Description=API de tareas devsecops-lab
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=devsecops
+Group=devsecops
+WorkingDirectory=/opt/devsecops-lab
+EnvironmentFile=/etc/devsecops-lab/app.env
+ExecStart=/usr/bin/java -jar /opt/devsecops-lab/app.jar
+Restart=on-failure
+RestartSec=5
+SuccessExitStatus=143
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
